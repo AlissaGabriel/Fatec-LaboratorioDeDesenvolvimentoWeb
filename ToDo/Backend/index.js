@@ -5,7 +5,7 @@ import routes from "./Routes/routes.js";
 const app = new express;
 
 //json - troca de mensagens entre o backend e frontend
-app.use(express.json)
+app.use(express.json())
 
 //cors - comunicação entre 
 app.use(cors({
@@ -13,5 +13,5 @@ app.use(cors({
     origin: "http://localhost:3000"
 }))
 
-app.use("/ToDo", routes);
+app.use("/ToDo", routes); //usar essa rota no postaman
 app.listen(5000);

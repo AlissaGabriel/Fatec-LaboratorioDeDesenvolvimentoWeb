@@ -12,7 +12,7 @@ const tarefaSchema = new Schema({
         required: true,
     },
     dataLimite:{
-        type: Data,
+        type: Date,
         required: true,
     },
     situacao: {
