@@ -47,4 +47,12 @@ export default class tarefaController {
             res.status(500).json({ message: "Problema ao remover a tarefa!" });
         }
     }
+    static async getAll(req, res){
+        try{
+            const tarefas = await Tarefa.find({}).sort("-createdAt");
+            res.status(200).json({tarefas});
+        }catch(error){
+            res.status(500).json({ message: "Erro ao buscar todas as tarefas", error });
+        }
+    }
 }
