@@ -10,7 +10,7 @@ app.use(express.json())
 //cors - comunicação entre 
 app.use(cors({
     credentials: true,
-    origin: "http://localhost:3000"
+    origin: "http://localhost:5173"
 }))
 
 app.use("/ToDo", routes); //usar essa rota no postaman

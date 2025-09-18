@@ -23,3 +23,7 @@
 .noTasks {
   @apply text-gray-500;
 }
+
+.tasks {
+  @apply px-4 py-2 bg-green-600 text-white rounded disabled:bg-gray-400;
+}
