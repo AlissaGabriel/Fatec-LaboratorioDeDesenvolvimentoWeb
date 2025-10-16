@@ -1,0 +1,29 @@
+Instruções para Instalar Dependências e Rodar o Projeto
+
+Antes de começar, certifique-se de ter o Node.js instalado em sua máquina.
+
+Frontend
+
+1. Abrir terminal
+
+2. Navegar até a pasta Frontend:
+    cd Frontend
+
+3. Instalar dependências:
+    npm i
+
+4. Rodar o servidor de desenvolvimento:
+    npm run dev
+
+Backend
+
+1. Abrir outro terminal
+
+2. Navegar até a pasta Backend:
+    cd Backend
+
+3. Instalar dependências:
+    npm i
+
+4. Rodar o servidor:
+    npm start

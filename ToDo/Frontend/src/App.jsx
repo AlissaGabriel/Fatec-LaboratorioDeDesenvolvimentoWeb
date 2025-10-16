@@ -1,26 +1,19 @@
-import { useState } from 'react';
-import { Routes, Route } from 'react-router-dom';
-import ToDoForm from './pages/ToDoForm.jsx';
-import ToDoList from './pages/ToDoList';
-
+import {Routes, Route } from "react-router-dom";
+import TodoList from "./pages/TodoList.jsx";
+import TodoNew from "./pages/TodoNew.jsx";
+import TodoEdit from "./pages/TodoEdit.jsx";
 
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <div className="min-h-screen bg-gray-50 p-6">
-      <header className="max-w-3xl mx-auto mb-6">
-        <nav className="flex items-center justify-start">
-          <h1 className="text-3xl font-semibold">ToDo</h1>
-      </nav>
-    </header>
-    <main className="w-full h-full bg-white rounded-none shadow-none p-6">
-      <Routes>
-        <Route path="/" element={<ToDoList/>}/>
-        <Route path="/new" element={<ToDoForm/>}/>
-      </Routes>
-    </main>
-    </div >
+    
+      <div className="container mx-auto p-4">
+        <Routes>
+          <Route path="/" element={<TodoList />} />
+          <Route path="/new" element={<TodoNew />} />        {/* ROTA "Nova tarefa" */}
+          <Route path="/edit/:id" element={<TodoEdit />} />
+        </Routes>
+      </div>
+   
   );
 }
 
