@@ -1,35 +1,88 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
+import Login from './pages/Login';
+import Dashboard from './pages/Dashboard';
+import RegisterUser from './pages/RegisterUser';
+import VasoCreate from './pages/VasoCreate';
+import { AuthProvider, useAuth } from './context/AuthContext';
+import Layout from './components/Layout';
+import type { ReactElement } from 'react';
 
-function App() {
-  const [count, setCount] = useState(0)
+const ProtectedRoute = ({ children }: { children: ReactElement }) => {
+  const { user, loading } = useAuth();
+  if (loading) return <div>Carregando...</div>;
+  if (!user) return <Navigate to="/login" replace />;
+  return children;
+};
 
+const AdminRoute = ({ children }: { children: ReactElement }) => {
+  const { user, loading } = useAuth();
+  if (loading) return <div>Carregando...</div>;
+  if (!user) return <Navigate to="/login" replace />;
+  if (user.perfil !== 'Admin') return <div>Acesso negado.</div>;
+  return children;
+};
+
+const GuestRoute = ({ children }: { children: ReactElement }) => {
+  const { user, loading } = useAuth();
+  if (loading) return <div>Carregando...</div>;
+  if (user) return <Navigate to="/" replace />;
+  return children;
+};
+
+const App = (): ReactElement => {
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.tsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
-}
+    <AuthProvider>
+      <BrowserRouter>
+        <Routes>
+          <Route
+            path="/login"
+            element={
+              <GuestRoute>
+                <Login />
+              </GuestRoute>
+            }
+          />
 
-export default App
+          <Route
+            path="/"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <Dashboard />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+
+          {/* 🔹 Corrigido: rota agora em português */}
+          <Route
+            path="/vasos/novo"
+            element={
+              <ProtectedRoute>
+                <Layout>
+                  <VasoCreate />
+                </Layout>
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/admin/register-user"
+            element={
+              <AdminRoute>
+                <Layout>
+                  <RegisterUser />
+                </Layout>
+              </AdminRoute>
+            }
+          />
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </BrowserRouter>
+    </AuthProvider>
+  );
+};
+
+export default App;

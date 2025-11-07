@@ -4,7 +4,7 @@ CREATE TABLE `usuarios` (
     `nome` VARCHAR(191) NOT NULL,
     `email` VARCHAR(191) NOT NULL,
     `senha` VARCHAR(191) NOT NULL,
-    `perfil` ENUM('ADMIN', 'USER') NOT NULL DEFAULT 'USER',
+    `perfil` ENUM('Admin', 'User') NOT NULL DEFAULT 'User',
     `criadoEm` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
 
     UNIQUE INDEX `usuarios_email_key`(`email`),
@@ -14,7 +14,7 @@ CREATE TABLE `usuarios` (
 -- CreateTable
 CREATE TABLE `vasos` (
     `id` INTEGER NOT NULL AUTO_INCREMENT,
-    `nomePlanta` VARCHAR(191) NOT NULL,
+    `nome` VARCHAR(191) NOT NULL,
     `descricao` VARCHAR(191) NULL,
     `fotoUrl` VARCHAR(191) NULL,
     `usuarioId` INTEGER NOT NULL,
@@ -28,7 +28,7 @@ CREATE TABLE `leituras` (
     `id` INTEGER NOT NULL AUTO_INCREMENT,
     `vasoId` INTEGER NOT NULL,
     `umidade` DOUBLE NOT NULL,
-    `criadoEm` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+    `criadaEm` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
 
     PRIMARY KEY (`id`)
 ) DEFAULT CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;

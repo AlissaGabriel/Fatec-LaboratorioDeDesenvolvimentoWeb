@@ -1,5 +1,0 @@
-cd Backend
-npm i
-
-cd Frontend
-npm i
